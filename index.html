@@ -6,7 +6,6 @@
   <title>LUSH | 남은 반년, 나의 다짐</title>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
-    /* 사내 러쉬 폰트 파일(LushFont.woff2 또는 .ttf)을 같은 폴더에 올리면 자동 적용 */
     @font-face {
       font-family: 'LushCustomFont';
       src: url('./LushFont.woff2') format('woff2'),
@@ -39,7 +38,6 @@
       margin: 0 auto;
     }
 
-    /* 상단 러쉬 배너 헤더 */
     header {
       background: var(--lush-white);
       border: 3px solid var(--lush-black);
@@ -76,3 +74,90 @@
       font-weight: 600;
       color: #333;
       margin: 0 0 16px;
+      line-height: 1.5;
+    }
+
+    .status-badges {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--lush-black);
+      color: var(--lush-yellow);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .badge.deadline {
+      background: var(--lush-green);
+      color: var(--lush-white);
+      border: 2px solid var(--lush-black);
+    }
+
+    .badge.closed {
+      background: #E11D48;
+      color: #fff;
+      border: 2px solid var(--lush-black);
+    }
+
+    .auth-box {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      background: var(--lush-white);
+      border: 3px solid var(--lush-black);
+      box-shadow: 5px 5px 0px var(--lush-black);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-align: center;
+    }
+
+    .user-info { display: none; text-align: left; }
+    .email-tag { font-size: 13px; font-weight: 800; color: var(--lush-green); margin-bottom: 8px; }
+    .nick-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 3px solid var(--lush-black);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+      background: #FAFAFA;
+    }
+    .nick-input:focus { background: #FFFDF0; }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 1080px) {
+      .mission-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .mission-grid { grid-template-columns: 1fr; }
+    }
+
+    .mission-card {
+      background: var(--lush-white);
+      border: 3px solid var(--lush-black);
+      box-shadow: 5px 5px 0px var(--lush-black);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 220px;
+    }
+
+    .mission-card:hover {
+      transform: translate(-2px, -2px);
+      box-
