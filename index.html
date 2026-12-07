@@ -1,133 +1,503 @@
-var DEADLINE_ISO = "2026-12-17T00:00:00+09:00";
-
-function doGet(e) {
-  var action = e.parameter.action;
-  
-  if (action === 'getData') {
-    return ContentService.createTextOutput(JSON.stringify(getMissionData()))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-  
-  if (action === 'submit') {
-    var now = new Date();
-    var deadline = new Date(DEADLINE_ISO);
-    if (now >= deadline) {
-      return ContentService.createTextOutput(JSON.stringify({ status: 'closed' }))
-        .setMimeType(ContentService.MimeType.JSON);
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>남은 반년, 나의 다짐</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    @font-face {
+      font-family: 'LushCustomFont';
+      src: url('./LushFont.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
     }
 
-    var email = e.parameter.email;
-    var nickname = e.parameter.nickname;
-    var selections = e.parameter.selections;
-    var res = saveOrUpdateVote(email, nickname, selections);
-    return ContentService.createTextOutput(JSON.stringify(res))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
+    :root {
+      --lush-yellow: #FFEB00;
+      --lush-green: #009B4D;
+      --lush-black: #111111;
+      --lush-white: #FFFFFF;
+    }
 
-  return ContentService.createTextOutput("LUSH Mission API Running");
-}
+    * { box-sizing: border-box; }
 
-function getMissionData() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var mSheet = ss.getSheetByName('미션목록');
-  var vSheet = ss.getSheetByName('투표기록');
-  
-  if (!vSheet) {
-    vSheet = ss.insertSheet('투표기록');
-  }
-  
-  var mLastRow = mSheet.getLastRow();
-  var missions = [];
-  var counts = {};
-  
-  if (mLastRow >= 2) {
-    var mValues = mSheet.getRange(2, 1, mLastRow - 1, 6).getValues();
-    var currentMission = null;
-    
-    for (var i = 0; i < mValues.length; i++) {
-      var id = String(mValues[i][0]).trim();
-      var ex = String(mValues[i][5]).trim();
-      
-      if (id) {
-        counts[id] = 0;
-        currentMission = {
-          id: id,
-          category: String(mValues[i][1]).trim(),
-          title: String(mValues[i][2]).trim(),
-          missionText: String(mValues[i][4]).trim(),
-          example: ex
-        };
-        missions.push(currentMission);
-      } else if (currentMission && ex) {
-        currentMission.example += (currentMission.example ? " / " : "") + ex;
+    /* 기본 본문 및 UI 전체는 가독성 좋은 고딕 적용 */
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background-color: var(--lush-yellow);
+      color: var(--lush-black);
+      margin: 0;
+      padding: 24px 16px 90px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--lush-white);
+      border: 3px solid var(--lush-black);
+      box-shadow: 6px 6px 0px var(--lush-black);
+      border-radius: 16px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    /* 상단 메인 제목에만 러쉬 폰트 적용 */
+    h1 {
+      font-family: 'LushCustomFont', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      margin: 0 0 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .sub {
+      font-size: 15px;
+      font-weight: 600;
+      color: #333;
+      margin: 0 0 16px;
+      line-height: 1.5;
+    }
+
+    .status-badges {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--lush-black);
+      color: var(--lush-yellow);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .badge.deadline {
+      background: var(--lush-green);
+      color: var(--lush-white);
+      border: 2px solid var(--lush-black);
+    }
+
+    .badge.closed {
+      background: #E11D48;
+      color: #fff;
+      border: 2px solid var(--lush-black);
+    }
+
+    .auth-box {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      background: var(--lush-white);
+      border: 3px solid var(--lush-black);
+      box-shadow: 5px 5px 0px var(--lush-black);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-align: center;
+    }
+
+    .user-info { display: none; text-align: left; }
+    .email-tag { font-size: 13px; font-weight: 800; color: var(--lush-green); margin-bottom: 8px; }
+    .nick-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 3px solid var(--lush-black);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+      background: #FAFAFA;
+    }
+    .nick-input:focus { background: #FFFDF0; }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 1080px) {
+      .mission-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .mission-grid { grid-template-columns: 1fr; }
+    }
+
+    .mission-card {
+      background: var(--lush-white);
+      border: 3px solid var(--lush-black);
+      box-shadow: 5px 5px 0px var(--lush-black);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 220px;
+    }
+
+    .mission-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0px var(--lush-black);
+    }
+
+    .mission-card.selected {
+      background: var(--lush-green);
+      color: var(--lush-white);
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--lush-black);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .cat-badge {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 2px solid var(--lush-black);
+    }
+    .cat-core { background: var(--lush-green); color: var(--lush-white); }
+    .cat-talent { background: var(--lush-black); color: var(--lush-yellow); }
+    .mission-card.selected .cat-badge {
+      background: var(--lush-yellow);
+      color: var(--lush-black);
+    }
+
+    .check-mark {
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--lush-yellow);
+      color: var(--lush-black);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 2px solid var(--lush-black);
+      display: none;
+    }
+    .mission-card.selected .check-mark { display: inline-block; }
+
+    /* 카드 항목명에만 러쉬 폰트 적용 */
+    .title {
+      font-family: 'LushCustomFont', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      margin: 0 0 8px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+    .mission-card.selected .title { color: var(--lush-yellow); }
+
+    .mission-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .example-text {
+      font-size: 12.5px;
+      color: #555;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    .mission-card.selected .example-text { color: #E2F8EC; }
+
+    .card-bottom {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 2px dashed #DDD;
+    }
+    .mission-card.selected .card-bottom { border-top-color: rgba(255,255,255,0.3); }
+
+    .vote-stat {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #EAEAEA;
+      border: 2px solid var(--lush-black);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--lush-green);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+    .mission-card.selected .bar-fill { background: var(--lush-yellow); }
+
+    .submit-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--lush-black);
+      padding: 12px 16px;
+      text-align: center;
+      z-index: 100;
+    }
+
+    .btn-submit {
+      width: 100%;
+      max-width: 600px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 3px solid var(--lush-yellow);
+      background: var(--lush-green);
+      color: var(--lush-yellow);
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-submit:hover:not(:disabled) {
+      background: var(--lush-yellow);
+      color: var(--lush-black);
+    }
+    .btn-submit:disabled {
+      background: #333;
+      border-color: #555;
+      color: #888;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>남은 반년, 내가 실천할 단 하나의 다짐</h1>
+      <p class="sub">10가지 코어밸류와 인재상 중 하나를 선택해 주세요.<br>12월 16일 자정 전까지는 언제든 다시 접속해 바꿀 수 있습니다.</p>
+      <div class="status-badges">
+        <div class="badge" id="total-badge">총 0명 참여 중</div>
+        <div class="badge deadline" id="timer-badge">마감 계산 중...</div>
+      </div>
+    </header>
+
+    <div class="auth-box">
+      <div id="login-area">
+        <p style="font-size:14px; font-weight:800; margin:0 0 12px;">기명 투표를 위해 구글 계정으로 로그인해 주세요</p>
+        <div id="g_id_onload"
+             data-client_id="199612337910-n8u2k5nphork4j6amkadfg5m7ofppba4.apps.googleusercontent.com"
+             data-callback="handleCredentialResponse"
+             data-auto_prompt="false">
+        </div>
+        <div class="g_id_signin" data-type="standard" data-size="large" data-theme="outline" data-text="signin_with" data-shape="rectangular" style="display:inline-block;"></div>
+      </div>
+
+      <div class="user-info" id="user-area">
+        <div class="email-tag" id="user-email-display"></div>
+        <input type="text" id="nickname-input" class="nick-input" placeholder="닉네임 (예: 매장명 / 이름)을 입력하세요">
+      </div>
+    </div>
+
+    <div class="mission-grid" id="mission-list">미션을 불러오는 중...</div>
+  </div>
+
+  <div class="submit-bar">
+    <button class="btn-submit" id="submit-btn" onclick="submitVote()" disabled>구글 로그인 후 선택할 수 있습니다</button>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbz4YVyXOdQNXpaCFIo5ppqqBk_mLD0Rz2r4096W16zdGgSekVG81o41MLZsDLZyt3eymA/exec";
+    const DEADLINE = new Date("2026-12-17T00:00:00+09:00");
+
+    let globalData = null;
+    let currentUserEmail = "";
+    let selectedId = "";
+    let isAlreadyVoted = false;
+    let isClosed = false;
+
+    window.onload = function() {
+      startCountdown();
+      loadData();
+    };
+
+    function startCountdown() {
+      const timerEl = document.getElementById('timer-badge');
+      function updateTimer() {
+        const now = new Date();
+        const diff = DEADLINE - now;
+        if (diff <= 0) {
+          isClosed = true;
+          timerEl.className = 'badge closed';
+          timerEl.innerText = '⛔ 투표가 마감되었습니다 (12/16 자정 종료)';
+          const btn = document.getElementById('submit-btn');
+          btn.disabled = true;
+          btn.innerText = '투표 기간이 마감되었습니다';
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        timerEl.innerText = `⏰ 마감까지 ${days}일 ${hours}시간 ${mins}분 ${secs}초`;
+      }
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch(`${API_URL}?action=getData`);
+        globalData = await res.json();
+        if (globalData.isClosed) isClosed = true;
+        renderMissions();
+        if (currentUserEmail && globalData.userVotes[currentUserEmail]) {
+          restoreMyVote();
+        }
+      } catch (e) {
+        document.getElementById('mission-list').innerText = '데이터를 불러오지 못했습니다. 새로고침 해주세요.';
       }
     }
-  }
-  
-  var userVotes = {};
-  var totalParticipants = 0;
-  var vLastRow = vSheet.getLastRow();
-  
-  if (vLastRow >= 2) {
-    var vValues = vSheet.getRange(2, 1, vLastRow - 1, 4).getValues();
-    for (var j = 0; j < vValues.length; j++) {
-      var email = String(vValues[j][1]).trim();
-      var nickname = String(vValues[j][2]).trim();
-      var selId = String(vValues[j][3]).trim();
-      if (!email) continue;
-      
-      totalParticipants++;
-      userVotes[email] = {
-        nickname: nickname,
-        selection: selId
-      };
-      
-      if (counts[selId] !== undefined) {
-        counts[selId]++;
-      }
-    }
-  }
-  
-  return {
-    missions: missions,
-    counts: counts,
-    totalParticipants: totalParticipants,
-    userVotes: userVotes,
-    isClosed: new Date() >= new Date(DEADLINE_ISO)
-  };
-}
 
-function saveOrUpdateVote(email, nickname, selection) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var vSheet = ss.getSheetByName('투표기록');
-  
-  if (!vSheet) {
-    vSheet = ss.insertSheet('투표기록');
-  }
-  
-  if (vSheet.getLastRow() === 0) {
-    vSheet.appendRow(['최근수정일시', '이메일', '닉네임', '선택한_미션번호']);
-  }
-  
-  var lastRow = vSheet.getLastRow();
-  var targetRow = -1;
-  
-  if (lastRow >= 2) {
-    var emails = vSheet.getRange(2, 2, lastRow - 1, 1).getValues();
-    for (var i = 0; i < emails.length; i++) {
-      if (String(emails[i][0]).trim().toLowerCase() === email.trim().toLowerCase()) {
-        targetRow = i + 2;
-        break;
+    function handleCredentialResponse(response) {
+      const base64Url = response.credential.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+      const payload = JSON.parse(jsonPayload);
+
+      currentUserEmail = payload.email;
+      document.getElementById('login-area').style.display = 'none';
+      document.getElementById('user-area').style.display = 'block';
+      document.getElementById('user-email-display').innerText = `✅ 로그인 계정: ${currentUserEmail}`;
+      
+      if (!isClosed) {
+        const btn = document.getElementById('submit-btn');
+        btn.disabled = false;
+        btn.innerText = '나의 다짐 투표하기 (1개 선택)';
+      }
+
+      if (globalData && globalData.userVotes[currentUserEmail]) {
+        restoreMyVote();
       }
     }
-  }
-  
-  var now = new Date();
-  if (targetRow > 0) {
-    vSheet.getRange(targetRow, 1, 1, 4).setValues([[now, email, nickname, selection]]);
-    return { status: 'updated' };
-  } else {
-    vSheet.appendRow([now, email, nickname, selection]);
-    return { status: 'created' };
-  }
-}
+
+    function restoreMyVote() {
+      const myData = globalData.userVotes[currentUserEmail];
+      if (!myData) return;
+      isAlreadyVoted = true;
+      document.getElementById('nickname-input').value = myData.nickname;
+      selectedId = myData.selection;
+      if (!isClosed) {
+        document.getElementById('submit-btn').innerText = '내 선택 수정하기';
+      }
+      renderMissions();
+    }
+
+    function renderMissions() {
+      if (!globalData) return;
+      const listEl = document.getElementById('mission-list');
+      const total = globalData.totalParticipants || 0;
+      document.getElementById('total-badge').innerText = `총 ${total}명 참여 중`;
+
+      listEl.innerHTML = '';
+      globalData.missions.forEach(m => {
+        const count = globalData.counts[m.id] || 0;
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        const isSel = (selectedId === m.id);
+        const isCore = m.category.includes('코어');
+
+        const card = document.createElement('div');
+        card.className = `mission-card ${isSel ? 'selected' : ''}`;
+        card.onclick = () => selectOne(m.id);
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="cat-badge ${isCore ? 'cat-core' : 'cat-talent'}">${m.id}. ${m.category}</span>
+              <span class="check-mark">✔ 선택됨</span>
+            </div>
+            <div class="title">${m.title}</div>
+            ${m.missionText ? `<div class="mission-text">🎯 ${m.missionText}</div>` : ''}
+            ${m.example ? `<div class="example-text">💡 ${m.example}</div>` : ''}
+          </div>
+          <div class="card-bottom">
+            <div class="vote-stat">
+              <span>현재 선택</span>
+              <span>${count}명 (${pct}%)</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width: ${pct}%"></div></div>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function selectOne(id) {
+      if (isClosed) {
+        alert('12월 16일 자정으로 투표가 마감되었습니다.');
+        return;
+      }
+      if (!currentUserEmail) {
+        alert('먼저 상단에서 구글 로그인을 해주세요!');
+        return;
+      }
+      selectedId = id;
+      renderMissions();
+    }
+
+    async function submitVote() {
+      if (isClosed) {
+        alert('투표 기간이 마감되었습니다.');
+        return;
+      }
+      const nickname = document.getElementById('nickname-input').value.trim();
+      if (!nickname) {
+        alert('닉네임을 입력해주세요!');
+        document.getElementById('nickname-input').focus();
+        return;
+      }
+      if (!selectedId) {
+        alert('실천할 미션 1개를 선택해주세요!');
+        return;
+      }
+
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.innerText = '저장 중...';
+
+      const url = `${API_URL}?action=submit&email=${encodeURIComponent(currentUserEmail)}&nickname=${encodeURIComponent(nickname)}&selections=${encodeURIComponent(selectedId)}`;
+
+      try {
+        const res = await fetch(url);
+        const result = await res.json();
+        if (result.status === 'closed') {
+          alert('마감 시간이 지나 저장되지 않았습니다.');
+          location.reload();
+          return;
+        }
+        alert(isAlreadyVoted ? '선택한 미션이 수정되었습니다!' : '소중한 다짐이 등록되었습니다!');
+        await loadData();
+      } catch (e) {
+        alert('저장 중 오류가 발생했습니다. 다시 시도해주세요.');
+      } finally {
+        if (!isClosed) {
+          btn.disabled = false;
+          btn.innerText = '내 선택 수정하기';
+        }
+      }
+    }
+  </script>
+</body>
+</html>
