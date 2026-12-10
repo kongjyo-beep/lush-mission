@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUSH스러운 나의 다짐</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>러쉬스러운 나의 다짐</title>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     @font-face {
-      font-family: 'LushFont';
+      font-family: 'LushCustomFont';
       src: url('./LushFont.ttf') format('truetype');
       font-weight: normal;
       font-style: normal;
@@ -16,187 +15,140 @@
     }
 
     :root {
-      --lush-black: #000000;
       --lush-yellow: #FFEB00;
       --lush-green: #009B4D;
+      --lush-black: #111111;
       --lush-white: #FFFFFF;
-      --lush-gray-bg: #F4F4F4;
-      --lush-border: #222222;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
-      background-color: var(--lush-gray-bg);
-      color: var(--lush-black);
-      line-height: 1.55;
-      padding-bottom: 100px;
-    }
-
-    /* 상단 헤더 */
-    header {
-      background-color: var(--lush-black);
-      color: var(--lush-white);
-      padding: 36px 20px 32px;
-      text-align: center;
-      border-bottom: 5px solid var(--lush-yellow);
-    }
-
-    .main-title {
-      font-family: 'LushFont', 'Pretendard', sans-serif;
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      color: var(--lush-yellow);
-      letter-spacing: 0.5px;
-      margin-bottom: 10px;
-      line-height: 1.2;
-    }
-
-    .sub-title {
-      font-size: 1rem;
-      color: #E0E0E0;
-      max-width: 640px;
-      margin: 0 auto 22px;
-      word-break: keep-all;
-    }
-
-    /* 상태 바 (타이머 + 참여자 수) */
-    .status-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    .status-badge {
-      background-color: #1A1A1A;
-      border: 1.5px solid #444;
-      border-radius: 999px;
-      padding: 8px 18px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .timer-box {
-      min-width: 245px;
-      font-variant-numeric: tabular-nums;
-      border-color: var(--lush-yellow);
-      color: var(--lush-yellow);
-    }
-
-    .count-box {
-      border-color: var(--lush-green);
-      color: #6EE7B7;
-    }
-
-    /* 메인 컨테이너 */
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 24px 16px;
-    }
-
-    /* 로그인 / 사용자 정보 패널 */
-    .auth-panel {
-      background-color: var(--lush-white);
-      border: 2px solid var(--lush-black);
-      border-radius: 12px;
-      padding: 20px 24px;
-      margin-bottom: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      box-shadow: 4px 4px 0px var(--lush-black);
-    }
-
-    .auth-info h2 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .auth-info p {
-      font-size: 0.9rem;
-      color: #555;
-    }
-
-    .user-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
       background-color: var(--lush-yellow);
       color: var(--lush-black);
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--lush-black);
-      font-size: 0.9rem;
+      margin: 0;
+      padding: 24px 16px 90px;
     }
 
-    .logout-btn {
-      background: #FFF;
-      border: 1.5px solid #999;
-      color: #444;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      cursor: pointer;
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--lush-white);
+      border: 3px solid var(--lush-black);
+      box-shadow: 6px 6px 0px var(--lush-black);
+      border-radius: 16px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-family: 'LushCustomFont', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      margin: 0 0 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .sub {
+      font-size: 15px;
       font-weight: 600;
+      color: #333;
+      margin: 0 0 16px;
+      line-height: 1.5;
     }
 
-    .logout-btn:hover {
-      background: #EEE;
-      color: #000;
+    .status-badges {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    /* 미션 카드 그리드 */
+    .badge {
+      background: var(--lush-black);
+      color: var(--lush-yellow);
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 타이머 상자 가로폭 고정 및 숫자 자간 고정 */
+    .badge.deadline {
+      background: var(--lush-green);
+      color: var(--lush-white);
+      border: 2px solid var(--lush-black);
+      min-width: 245px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge.closed {
+      background: #E11D48;
+      color: #fff;
+      border: 2px solid var(--lush-black);
+      min-width: 245px;
+    }
+
+    .auth-box {
+      max-width: 520px;
+      margin: 0 auto 28px;
+      background: var(--lush-white);
+      border: 3px solid var(--lush-black);
+      box-shadow: 5px 5px 0px var(--lush-black);
+      border-radius: 14px;
+      padding: 16px 20px;
+      text-align: center;
+    }
+
+    .user-info { display: none; text-align: center; }
+    .email-tag { font-size: 15px; font-weight: 800; color: var(--lush-green); margin: 0; }
+
     .mission-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
     }
 
-    @media (max-width: 520px) {
-      .mission-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 1080px) {
+      .mission-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .mission-grid { grid-template-columns: 1fr; }
     }
 
     .mission-card {
-      background-color: var(--lush-white);
-      border: 2px solid var(--lush-black);
+      background: var(--lush-white);
+      border: 3px solid var(--lush-black);
+      box-shadow: 5px 5px 0px var(--lush-black);
       border-radius: 14px;
-      padding: 22px;
+      padding: 16px;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-      position: relative;
+      transition: transform 0.15s ease, background-color 0.15s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-height: 220px;
     }
 
     .mission-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 5px 5px 0px var(--lush-black);
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0px var(--lush-black);
     }
 
     .mission-card.selected {
-      background-color: #FFFDF0;
-      border-color: var(--lush-green);
-      border-width: 3px;
-      box-shadow: 6px 6px 0px var(--lush-green);
+      background: var(--lush-green);
+      color: var(--lush-white);
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--lush-black);
     }
 
     .card-top {
@@ -206,499 +158,361 @@
       margin-bottom: 10px;
     }
 
-    .category-tag {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
+    .cat-badge {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 8px;
       border-radius: 6px;
-      letter-spacing: -0.2px;
+      border: 2px solid var(--lush-black);
     }
-
-    .category-core {
-      background-color: #E6F7EE;
-      color: var(--lush-green);
-      border: 1px solid var(--lush-green);
-    }
-
-    .category-talent {
-      background-color: #FFF3E0;
-      color: #D96B00;
-      border: 1px solid #F59E0B;
-    }
-
-    .selected-check {
-      display: none;
-      background-color: var(--lush-green);
-      color: var(--lush-white);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .mission-card.selected .selected-check {
-      display: inline-block;
-    }
-
-    /* 10개 카드 항목명에만 LushFont.ttf 적용 */
-    .card-title {
-      font-family: 'LushFont', 'Pretendard', sans-serif;
-      font-size: 1.35rem;
+    .cat-core { background: var(--lush-green); color: var(--lush-white); }
+    .cat-talent { background: var(--lush-black); color: var(--lush-yellow); }
+    .mission-card.selected .cat-badge {
+      background: var(--lush-yellow);
       color: var(--lush-black);
+    }
+
+    .check-mark {
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--lush-yellow);
+      color: var(--lush-black);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 2px solid var(--lush-black);
+      display: none;
+    }
+    .mission-card.selected .check-mark { display: inline-block; }
+
+    .title {
+      font-family: 'LushCustomFont', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      margin: 0 0 8px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+    .mission-card.selected .title { color: var(--lush-yellow); }
+
+    .mission-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.45;
       margin-bottom: 8px;
-      line-height: 1.3;
-    }
-
-    .card-meaning {
-      font-size: 0.88rem;
-      color: #555;
-      margin-bottom: 12px;
       word-break: keep-all;
     }
 
-    .card-mission-quote {
-      background-color: var(--lush-black);
-      color: var(--lush-yellow);
-      font-weight: 700;
-      font-size: 0.96rem;
-      padding: 11px 14px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      word-break: keep-all;
-    }
-
-    /* 실천 예시 영역 (💡 실천 예시 + 2개 목록) */
     .example-box {
-      background-color: #F6F7F8;
-      border: 1px solid #E2E5E9;
-      border-radius: 8px;
-      padding: 11px 14px;
-      font-size: 0.88rem;
+      font-size: 12.5px;
+      color: #555;
+      line-height: 1.45;
+      word-break: keep-all;
+      margin-top: 6px;
+    }
+    .example-title {
+      font-weight: 800;
       color: #222;
+      margin-bottom: 3px;
     }
-
-    .example-header {
-      font-weight: 700;
-      font-size: 0.88rem;
-      color: #111;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
     .example-list {
       margin: 0;
-      padding-left: 18px;
-      color: #333;
+      padding-left: 16px;
     }
-
     .example-list li {
-      margin-bottom: 4px;
-      word-break: keep-all;
+      margin-bottom: 2px;
+    }
+    .mission-card.selected .example-box,
+    .mission-card.selected .example-title {
+      color: #E2F8EC;
     }
 
-    .example-list li:last-child {
-      margin-bottom: 0;
+    .card-bottom {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 2px dashed #DDD;
     }
+    .mission-card.selected .card-bottom { border-top-color: rgba(255,255,255,0.3); }
 
-    /* 하단 고정 제출 바 */
-    .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background-color: var(--lush-black);
-      color: var(--lush-white);
-      padding: 14px 20px;
-      border-top: 3px solid var(--lush-yellow);
+    .vote-stat {
       display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 16px;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #EAEAEA;
+      border: 2px solid var(--lush-black);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--lush-green);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+    .mission-card.selected .bar-fill { background: var(--lush-yellow); }
+
+    .submit-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--lush-black);
+      padding: 12px 16px;
+      text-align: center;
       z-index: 100;
     }
 
-    .bottom-status {
-      font-size: 0.92rem;
-      color: #DDD;
-    }
-
-    .bottom-status strong {
+    .btn-submit {
+      width: 100%;
+      max-width: 600px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 3px solid var(--lush-yellow);
+      background: var(--lush-green);
       color: var(--lush-yellow);
-    }
-
-    .submit-btn {
-      background-color: var(--lush-green);
-      color: var(--lush-white);
-      border: 2px solid var(--lush-white);
-      padding: 11px 28px;
-      font-size: 1rem;
-      font-weight: 700;
-      border-radius: 999px;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 900;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: 0.15s;
     }
-
-    .submit-btn:hover:not(:disabled) {
-      background-color: #00B359;
-      transform: scale(1.02);
+    .btn-submit:hover:not(:disabled) {
+      background: var(--lush-yellow);
+      color: var(--lush-black);
     }
-
-    .submit-btn:disabled {
-      background-color: #444;
-      border-color: #666;
-      color: #999;
+    .btn-submit:disabled {
+      background: #333;
+      border-color: #555;
+      color: #888;
       cursor: not-allowed;
-    }
-
-    /* 로딩 & 토스트 메시지 */
-    .loader {
-      text-align: center;
-      padding: 60px 20px;
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: #444;
-    }
-
-    .toast {
-      position: fixed;
-      top: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color: var(--lush-black);
-      color: var(--lush-yellow);
-      border: 2px solid var(--lush-yellow);
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      z-index: 999;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-      display: none;
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <h1 class="main-title">LUSH MISSION PLEDGE</h1>
-    <p class="sub-title">내가 가장 실천하고 싶은 LUSH의 코어밸류·인재상 1가지를 선택해 주세요.<br/>마감 전까지는 언제든 다시 접속하여 선택을 변경할 수 있습니다.</p>
-    <div class="status-bar">
-      <div class="status-badge timer-box" id="timerDisplay">⏳ 마감까지 계산 중...</div>
-      <div class="status-badge count-box" id="participantDisplay">👥 현재 참여자: 로딩 중...</div>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- 구글 로그인 패널 -->
-    <section class="auth-panel" id="authPanel">
-      <div class="auth-info" id="authText">
-        <h2>임직원 본인 인증</h2>
-        <p>투표 및 수정 내역 확인을 위해 Google 계정으로 로그인해 주세요.</p>
+  <div class="container">
+    <header>
+      <h1>남은 반년, 내가 실천할 단 하나의 다짐</h1>
+      <p class="sub">10가지 코어밸류와 인재상 중 하나를 선택해 주세요.<br>12월 16일 자정 전까지는 언제든 다시 접속해 바꿀 수 있습니다.</p>
+      <div class="status-badges">
+        <div class="badge" id="total-badge">총 0명 참여 중</div>
+        <div class="badge deadline" id="timer-badge">마감 계산 중...</div>
       </div>
-      <div id="authAction">
+    </header>
+
+    <div class="auth-box">
+      <div id="login-area">
+        <p style="font-size:14px; font-weight:800; margin:0 0 12px;">기명 투표를 위해 구글 계정으로 로그인해 주세요</p>
         <div id="g_id_onload"
              data-client_id="199612337910-n8u2k5nphork4j6amkadfg5m7ofppba4.apps.googleusercontent.com"
              data-callback="handleCredentialResponse"
              data-auto_prompt="false">
         </div>
-        <div class="g_id_signin"
-             data-type="standard"
-             data-size="large"
-             data-theme="filled_black"
-             data-text="sign_in_with"
-             data-shape="pill"
-             data-logo_alignment="left">
-        </div>
+        <div class="g_id_signin" data-type="standard" data-size="large" data-theme="outline" data-text="signin_with" data-shape="rectangular" style="display:inline-block;"></div>
       </div>
-    </section>
 
-    <!-- 미션 카드 영역 -->
-    <div id="missionContainer" class="loader">미션 목록을 불러오는 중입니다...</div>
-  </main>
+      <div class="user-info" id="user-area">
+        <div class="email-tag" id="user-email-display"></div>
+      </div>
+    </div>
 
-  <!-- 하단 제출 바 -->
-  <div class="bottom-bar">
-    <div class="bottom-status" id="bottomStatusText">카드를 클릭하여 미션을 선택해 주세요.</div>
-    <button class="submit-btn" id="submitBtn" disabled onclick="submitVote()">다짐 제출하기</button>
+    <div class="mission-grid" id="mission-list">미션을 불러오는 중...</div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="submit-bar">
+    <button class="btn-submit" id="submit-btn" onclick="submitVote()" disabled>구글 로그인 후 선택할 수 있습니다</button>
+  </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbz4YVyXOdQNXpaCFIo5ppqqBk_mLD0Rz2r4096W16zdGgSekVG81o41MLZsDLZyt3eymA/exec';
-    const DEADLINE = new Date('2026-12-17T00:00:00+09:00');
+    const API_URL = "https://script.google.com/macros/s/AKfycbyMpjkRg7VihTyW-VF_qa4dI_lKzMjLvHmwE28GCAqS1MoK_cBpyQH5DjaF1WkSX46GpA/exec";
+    const DEADLINE = new Date("2026-12-17T00:00:00+09:00");
 
-    let missions = [];
-    let currentUser = null; // { email, name }
-    let selectedMissionId = null;
-    let savedMissionId = null;
+    let globalData = null;
+    let currentUserEmail = "";
+    let currentUserName = "";
+    let selectedId = "";
+    let isAlreadyVoted = false;
     let isClosed = false;
 
-    // 1. 카운트다운 타이머
-    function updateTimer() {
-      const now = new Date();
-      const diff = DEADLINE - now;
-      const timerEl = document.getElementById('timerDisplay');
+    window.onload = function() {
+      startCountdown();
+      loadData();
+    };
 
-      if (diff <= 0) {
-        isClosed = true;
-        timerEl.textContent = '🔒 투표가 마감되었습니다';
-        updateBottomBar();
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
-      const mins = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
-      const secs = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-
-      timerEl.textContent = `⏳ 마감까지 ${days}일 ${hours}:${mins}:${secs}`;
-    }
-    setInterval(updateTimer, 1000);
-    updateTimer();
-
-    // 2. 토스트 알림
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.style.display = 'block';
-      setTimeout(() => {
-        toast.style.display = 'none';
-      }, 3000);
-    }
-
-    // 3. JWT 디코딩 (Google OAuth)
-    function parseJwt(token) {
-      const base64Url = token.split('.')[1];
-      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-      const jsonPayload = decodeURIComponent(
-        atob(base64)
-          .split('')
-          .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-          .join('')
-      );
-      return JSON.parse(jsonPayload);
-    }
-
-    // 4. Google 로그인 콜백
-    function handleCredentialResponse(response) {
-      const payload = parseJwt(response.credential);
-      currentUser = {
-        email: payload.email,
-        name: payload.name || payload.email.split('@')[0]
-      };
-      localStorage.setItem('lush_mission_user', JSON.stringify(currentUser));
-      renderAuthUI();
-      fetchInitialData(currentUser.email);
-    }
-
-    // 로그아웃
-    function logoutUser() {
-      currentUser = null;
-      savedMissionId = null;
-      selectedMissionId = null;
-      localStorage.removeItem('lush_mission_user');
-      location.reload();
-    }
-
-    function renderAuthUI() {
-      if (!currentUser) return;
-      document.getElementById('authText').innerHTML = `
-        <h2>환영합니다, ${escapeHtml(currentUser.name)}님!</h2>
-        <p>${escapeHtml(currentUser.email)} 계정으로 로그인되었습니다.</p>
-      `;
-      document.getElementById('authAction').innerHTML = `
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span class="user-badge">✔ ${escapeHtml(currentUser.name)}</span>
-          <button class="logout-btn" onclick="logoutUser()">로그아웃</button>
-        </div>
-      `;
-    }
-
-    // 5. 초기 데이터 로드
-    async function fetchInitialData(email = '') {
-      try {
-        const url = email ? `${API_URL}?email=${encodeURIComponent(email)}` : API_URL;
-        const res = await fetch(url);
-        const data = await res.json();
-
-        if (data.status === 'success') {
-          missions = data.missions || [];
-          document.getElementById('participantDisplay').textContent = `👥 현재 참여자: ${data.totalParticipants}명`;
-
-          if (data.userVote && data.userVote.missionId) {
-            savedMissionId = Number(data.userVote.missionId);
-            selectedMissionId = savedMissionId;
-            showToast(`기존에 선택하신 [${savedMissionId}번] 미션을 불러왔습니다.`);
-          }
-
-          renderMissions();
-          updateBottomBar();
+    function startCountdown() {
+      const timerEl = document.getElementById('timer-badge');
+      function updateTimer() {
+        const now = new Date();
+        const diff = DEADLINE - now;
+        if (diff <= 0) {
+          isClosed = true;
+          timerEl.className = 'badge closed';
+          timerEl.innerText = '⛔ 투표가 마감되었습니다 (12/16 자정 종료)';
+          const btn = document.getElementById('submit-btn');
+          btn.disabled = true;
+          btn.innerText = '투표 기간이 마감되었습니다';
+          return;
         }
-      } catch (err) {
-        document.getElementById('missionContainer').innerHTML =
-          '<div class="loader">데이터를 불러오는 중 오류가 발생했습니다. 새로고침해 주세요.</div>';
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        timerEl.innerText = `⏰ 마감까지 ${days}일 ${hours}시간 ${mins}분 ${secs}초`;
+      }
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch(`${API_URL}?action=getData`);
+        globalData = await res.json();
+        if (globalData.isClosed) isClosed = true;
+        renderMissions();
+        if (currentUserEmail && globalData.userVotes[currentUserEmail]) {
+          restoreMyVote();
+        }
+      } catch (e) {
+        document.getElementById('mission-list').innerText = '데이터를 불러오지 못했습니다. 새로고침 해주세요.';
       }
     }
 
-    // 6. 미션 카드 렌더링 (전구 옆에 '실천 예시' + 아래 2개 예시 표시)
+    function handleCredentialResponse(response) {
+      const base64Url = response.credential.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+      const payload = JSON.parse(jsonPayload);
+
+      currentUserEmail = payload.email;
+      currentUserName = payload.name || payload.email.split('@')[0];
+
+      document.getElementById('login-area').style.display = 'none';
+      document.getElementById('user-area').style.display = 'block';
+      document.getElementById('user-email-display').innerText = `✅ 로그인 계정: ${currentUserEmail}`;
+      
+      if (!isClosed) {
+        const btn = document.getElementById('submit-btn');
+        btn.disabled = false;
+        btn.innerText = '나의 다짐 투표하기 (1개 선택)';
+      }
+
+      if (globalData && globalData.userVotes[currentUserEmail]) {
+        restoreMyVote();
+      }
+    }
+
+    function restoreMyVote() {
+      const myData = globalData.userVotes[currentUserEmail];
+      if (!myData) return;
+      isAlreadyVoted = true;
+      selectedId = String(myData.selection);
+      if (!isClosed) {
+        document.getElementById('submit-btn').innerText = '내 선택 수정하기';
+      }
+      renderMissions();
+    }
+
     function renderMissions() {
-      const container = document.getElementById('missionContainer');
-      container.className = 'mission-grid';
+      if (!globalData) return;
+      const listEl = document.getElementById('mission-list');
+      const total = globalData.totalParticipants || 0;
+      document.getElementById('total-badge').innerText = `총 ${total}명 참여 중`;
 
-      container.innerHTML = missions.map(item => {
-        const isSelected = Number(item.id) === Number(selectedMissionId);
-        const isCore = item.category.includes('코어');
-        const categoryClass = isCore ? 'category-core' : 'category-talent';
+      listEl.innerHTML = '';
+      globalData.missions.forEach(m => {
+        const count = globalData.counts[m.id] || 0;
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        const isSel = (String(selectedId) === String(m.id));
+        const isCore = m.category.includes('코어');
 
-        // 실천 예시 배열 처리 (2개 모두 출력)
-        const exampleList = Array.isArray(item.examples) ? item.examples : [];
-        const examplesHtml = exampleList.length > 0
-          ? `
-            <div class="example-box">
-              <div class="example-header">💡 실천 예시</div>
-              <ul class="example-list">
-                ${exampleList.map(ex => `<li>${escapeHtml(ex)}</li>`).join('')}
-              </ul>
-            </div>
-          `
+        // 실천 예시 2개 처리
+        const exampleList = Array.isArray(m.examples) ? m.examples : (m.example ? [m.example] : []);
+        const exampleHtml = exampleList.length > 0
+          ? `<div class="example-box">
+               <div class="example-title">💡 실천 예시</div>
+               <ul class="example-list">
+                 ${exampleList.map(ex => `<li>${ex}</li>`).join('')}
+               </ul>
+             </div>`
           : '';
 
-        return `
-          <article class="mission-card ${isSelected ? 'selected' : ''}" onclick="selectMission(${item.id})">
-            <div>
-              <div class="card-top">
-                <span class="category-tag ${categoryClass}">${item.id}. ${escapeHtml(item.category)}</span>
-                <span class="selected-check">✔ 선택됨</span>
-              </div>
-              <h3 class="card-title">${escapeHtml(item.title)}</h3>
-              <p class="card-meaning">${escapeHtml(item.meaning)}</p>
-              <div class="card-mission-quote">“${escapeHtml(item.missionText)}”</div>
+        const card = document.createElement('div');
+        card.className = `mission-card ${isSel ? 'selected' : ''}`;
+        card.onclick = () => selectOne(String(m.id));
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="cat-badge ${isCore ? 'cat-core' : 'cat-talent'}">${m.id}. ${m.category}</span>
+              <span class="check-mark">✔ 선택됨</span>
             </div>
-            ${examplesHtml}
-          </article>
+            <div class="title">${m.title}</div>
+            ${m.missionText ? `<div class="mission-text">🎯 ${m.missionText}</div>` : ''}
+            ${exampleHtml}
+          </div>
+          <div class="card-bottom">
+            <div class="vote-stat">
+              <span>현재 선택</span>
+              <span>${count}명 (${pct}%)</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width: ${pct}%"></div></div>
+          </div>
         `;
-      }).join('');
+        listEl.appendChild(card);
+      });
     }
 
-    // 7. 카드 선택
-    function selectMission(id) {
+    function selectOne(id) {
       if (isClosed) {
-        showToast('투표 기간이 마감되어 변경할 수 없습니다.');
+        alert('12월 16일 자정으로 투표가 마감되었습니다.');
         return;
       }
-      selectedMissionId = Number(id);
+      if (!currentUserEmail) {
+        alert('먼저 상단에서 구글 로그인을 해주세요!');
+        return;
+      }
+      selectedId = id;
       renderMissions();
-      updateBottomBar();
     }
 
-    // 8. 하단 버튼 상태 업데이트
-    function updateBottomBar() {
-      const statusEl = document.getElementById('bottomStatusText');
-      const btnEl = document.getElementById('submitBtn');
-
-      if (isClosed) {
-        statusEl.textContent = '투표 기간이 종료되었습니다.';
-        btnEl.disabled = true;
-        btnEl.textContent = '마감됨';
-        return;
-      }
-
-      if (!currentUser) {
-        statusEl.innerHTML = '상단에서 <strong>Google 로그인</strong> 후 제출할 수 있습니다.';
-        btnEl.disabled = true;
-        btnEl.textContent = '로그인 필요';
-        return;
-      }
-
-      if (!selectedMissionId) {
-        statusEl.textContent = '실천할 미션 카드 1개를 선택해 주세요.';
-        btnEl.disabled = true;
-        btnEl.textContent = '다짐 제출하기';
-        return;
-      }
-
-      const chosen = missions.find(m => Number(m.id) === Number(selectedMissionId));
-      const titleText = chosen ? `${chosen.id}. ${chosen.title}` : `${selectedMissionId}번 미션`;
-
-      if (savedMissionId) {
-        if (savedMissionId === selectedMissionId) {
-          statusEl.innerHTML = `현재 제출 완료: <strong>${escapeHtml(titleText)}</strong>`;
-          btnEl.disabled = false;
-          btnEl.textContent = '선택 유지 / 다시 저장';
-        } else {
-          statusEl.innerHTML = `변경 선택: <strong>${escapeHtml(titleText)}</strong>`;
-          btnEl.disabled = false;
-          btnEl.textContent = '선택 변경하기';
-        }
-      } else {
-        statusEl.innerHTML = `선택한 미션: <strong>${escapeHtml(titleText)}</strong>`;
-        btnEl.disabled = false;
-        btnEl.textContent = '다짐 제출하기';
-      }
-    }
-
-    // 9. 투표 제출 (POST)
     async function submitVote() {
-      if (!currentUser || !selectedMissionId || isClosed) return;
+      if (isClosed) {
+        alert('투표 기간이 마감되었습니다.');
+        return;
+      }
+      if (!selectedId) {
+        alert('실천할 미션 1개를 선택해주세요!');
+        return;
+      }
 
-      const btnEl = document.getElementById('submitBtn');
-      btnEl.disabled = true;
-      btnEl.textContent = '저장 중...';
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.innerText = '저장 중...';
+
+      const url = `${API_URL}?action=submit&email=${encodeURIComponent(currentUserEmail)}&nickname=${encodeURIComponent(currentUserName)}&selections=${encodeURIComponent(selectedId)}`;
 
       try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            email: currentUser.email,
-            name: currentUser.name,
-            missionId: selectedMissionId
-          })
-        });
-        const data = await res.json();
-
-        if (data.status === 'success') {
-          savedMissionId = selectedMissionId;
-          document.getElementById('participantDisplay').textContent = `👥 현재 참여자: ${data.totalParticipants}명`;
-          showToast(data.message);
-          updateBottomBar();
-        } else {
-          showToast(data.message || '오류가 발생했습니다.');
-          updateBottomBar();
-        }
-      } catch (err) {
-        showToast('네트워크 오류가 발생했습니다. 다시 시도해 주세요.');
-        updateBottomBar();
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    // 페이지 시작 시 기존 로그인 세션 복구 및 데이터 로드
-    window.addEventListener('DOMContentLoaded', () => {
-      const savedUser = localStorage.getItem('lush_mission_user');
-      if (savedUser) {
-        try {
-          currentUser = JSON.parse(savedUser);
-          renderAuthUI();
-          fetchInitialData(currentUser.email);
+        const res = await fetch(url);
+        const result = await res.json();
+        if (result.status === 'closed') {
+          alert('마감 시간이 지나 저장되지 않았습니다.');
+          location.reload();
           return;
-        } catch (e) {
-          localStorage.removeItem('lush_mission_user');
+        }
+        alert(isAlreadyVoted ? '선택한 미션이 수정되었습니다!' : '소중한 다짐이 등록되었습니다!');
+        await loadData();
+      } catch (e) {
+        alert('저장 중 오류가 발생했습니다. 다시 시도해주세요.');
+      } finally {
+        if (!isClosed) {
+          btn.disabled = false;
+          btn.innerText = '내 선택 수정하기';
         }
       }
-      fetchInitialData();
-    });
+    }
   </script>
 </body>
 </html>
